@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>בדיקת גישה</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+    padding:50px;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    max-width:700px;
+    margin:auto;
+}
+
+iframe{
+    margin-top:20px;
+    width:100%;
+    height:600px;
+    border:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>בדיקת גישה לפרימיום...</h2>
+<div id="result">טוען...</div>
+
+<iframe id="premiumFrame" style="display:none"
+src="https://example.com"></iframe>
+</div>
+
+<script>
+
+function getCodeFromURL(){
+    const params = new URLSearchParams(window.location.search);
+    return params.get("code");
+}
+
+const code = getCodeFromURL();
+
+fetch("codes.txt")
+.then(res => res.text())
+.then(data => {
+
+    const codes = data.split("\n").map(c => c.trim());
+
+    if(codes.includes(code)){
+        document.getElementById("result").innerHTML="✅ גישה מאושרת";
+        document.getElementById("premiumFrame").style.display="block";
+    }else{
+        document.getElementById("result").innerHTML="❌ הקוד לא תקין";
+    }
+
+})
+.catch(()=>{
+    document.getElementById("result").innerHTML="שגיאה בטעינת הקודים";
+});
+
+</script>
+
+</body>
+</html>
